@@ -1,0 +1,17 @@
+{
+  "name": "zoned-event-normalizer-ts",
+  "version": "0.1.0",
+  "description": "Converts local wall-clock time and timezone to UTC epoch milliseconds.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [],
+  "license": "BSD-3-Clause",
+  "dependencies": {}
+}
