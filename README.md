@@ -57,3 +57,10 @@ Same arguments and policy, but returns a `Date` object instead of a number.
 ## The awkward edge
 
 The one that surprises people is the spring-forward gap. A wall time like 02:30 on the transition day is not an error in most calendaring systems — it is a time that simply never happens. We chose to move it forward rather than throw, because throwing forces every caller to write the same retry logic. If your application needs to reject such times instead, check the returned instant's local hour against the requested hour and handle the mismatch yourself.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
